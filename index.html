@@ -19,6 +19,7 @@
 :root{
   --night:#071126;--blue:#10254c;--gold:#ffe7a3;--cream:#fff8e9;--ink:#493c36;
   --neon-purple:#b44cff;--deep-purple:#261047;--mid-purple:#4a1c82;--red:#9b1f24;
+  --frame-bg:rgba(12,22,46,.72);--frame-border:rgba(255,231,163,.42);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -63,7 +64,7 @@ body{
   100%{transform:translateY(108vh) translateX(calc(var(--drift) * -0.4)) scale(.95);opacity:0}
 }
 
-main{position:relative;z-index:2;width:min(100% - 28px,680px);margin:auto;padding:38px 0 80px;text-align:center}
+main{position:relative;z-index:2;width:min(100% - 24px,740px);margin:auto;padding:38px 0 80px;text-align:center}
 
 .hero{
   min-height:100vh;display:flex;flex-direction:column;
@@ -119,19 +120,19 @@ button.ghost-reset{
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
 .tree-stage{
-  position:relative;width:min(100%,620px);margin:14px auto 0;padding:18px 14px 26px;
-  border-radius:22px;
-  background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.22),transparent 42%),linear-gradient(180deg,#3d567d 0%,#7f99bc 50%,#dce6f2 82%,#f5f8fc 100%);
-  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28);
+  position:relative;width:100%;margin:14px auto 0;padding:20px 16px 28px;
+  border-radius:24px;
+  background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.2),transparent 45%),linear-gradient(180deg,#2c446b 0%,#5f7ca3 52%,#c9d8ea 85%,#eef4fb 100%);
+  box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
   overflow:hidden;
 }
 .tree-stage:after{
-  content:"";position:absolute;left:-10%;right:-10%;bottom:-44px;height:102px;
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-48px;height:106px;
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
   border-radius:50%;z-index:1;
 }
 
-/* 3 fotos em volta da árvore sem sobrepor nada */
+/* Molduras elegantes em volta da árvore */
 .tree-orbit{
   position:relative;z-index:3;
   display:grid;
@@ -142,50 +143,64 @@ button.ghost-reset{
 }
 .tree-center{
   grid-column:1 / -1;
-  width:min(100%,410px);
+  width:min(100%,360px);
   position:relative;
   z-index:2;
-  margin:4px 0 8px;
+  margin:4px 0 10px;
 }
-@media(min-width:580px){
+@media(min-width:620px){
   .tree-orbit{
-    grid-template-columns:142px 1fr 142px;
+    grid-template-columns:196px minmax(220px,1fr) 196px;
     grid-template-rows:auto auto;
-    gap:12px;
-    align-items:end;
+    gap:14px;
+    align-items:center;
   }
-  .photo-frame-card.f0{grid-column:1;grid-row:1;align-self:start;margin-top:24px;transform:rotate(-3deg)}
+  .photo-frame-card.f0{grid-column:1;grid-row:1 / span 2;align-self:center;max-width:196px}
   .tree-center{grid-column:2;grid-row:1 / span 2;width:100%;margin:0}
-  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:24px;transform:rotate(3deg)}
-  .photo-frame-card.f2{grid-column:3;grid-row:2;align-self:end;margin-bottom:18px;transform:rotate(-2deg)}
+  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:8px;max-width:196px}
+  .photo-frame-card.f2{grid-column:3;grid-row:2;align-self:end;margin-bottom:14px;max-width:196px}
 }
 
 .photo-frame-card{
-  appearance:none;border:2px solid #ffe7a3;border-radius:14px;
-  padding:6px 6px 8px;width:100%;max-width:172px;
-  background:linear-gradient(160deg,#fff9e6,#e4c67c);
-  box-shadow:0 12px 26px rgba(7,17,38,.45);
+  appearance:none;
+  border:1px solid var(--frame-border);
+  border-radius:18px;
+  padding:8px 8px 10px;
+  width:100%;max-width:210px;
+  background:var(--frame-bg);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 32px rgba(4,10,24,.45),inset 0 1px 0 rgba(255,255,255,.18);
   cursor:pointer;text-align:center;
-  transition:transform .25s ease,box-shadow .25s ease;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 .photo-frame-card:hover{
-  transform:translateY(-4px) scale(1.04) rotate(0deg);
-  box-shadow:0 16px 32px rgba(255,231,163,.45);
+  transform:translateY(-4px) scale(1.03);
+  border-color:rgba(255,231,163,.88);
+  box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 22px rgba(255,231,163,.22);
 }
 .photo-frame-thumb{
-  width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;
-  background:radial-gradient(circle at 35% 30%,#9c5cff,#261047);
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(160deg,#1a2747,#0d1428);
   display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.12);
 }
 .photo-frame-thumb img{
-  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 18%;
+  display:block;
 }
 .photo-frame-placeholder{
   font:bold 11px Arial,sans-serif;color:#fff8e9;padding:6px;
 }
 .photo-frame-label{
-  display:block;margin-top:6px;font:bold 11px Arial,sans-serif;
-  color:#3c2814;letter-spacing:.3px;
+  display:block;margin-top:8px;
+  font:600 11px Arial,sans-serif;
+  color:#fff3cf;letter-spacing:.5px;
 }
 
 .tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 20px rgba(10,20,38,.38))}
@@ -336,7 +351,7 @@ button.ghost-reset{
 .letter-card.show{display:block}
 @keyframes letterUp{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
 .letter-photo{
-  display:none;width:100%;max-height:220px;object-fit:cover;border-radius:8px;
+  display:none;width:100%;max-height:260px;object-fit:cover;object-position:50% 18%;border-radius:8px;
   margin:4px 0 14px;border:2px solid #e5b94c;box-shadow:0 8px 20px rgba(0,0,0,.22);
 }
 .letter-photo.show{display:block}
@@ -349,8 +364,8 @@ button.ghost-reset{
 .close{margin-top:18px}
 
 .photo-fly{
-  position:fixed;z-index:35;pointer-events:none;border-radius:14px;object-fit:cover;
-  border:3px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.95),0 18px 40px rgba(0,0,0,.65);
+  position:fixed;z-index:35;pointer-events:none;border-radius:14px;object-fit:cover;object-position:50% 18%;
+  border:2px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.85),0 18px 40px rgba(0,0,0,.65);
   transition:left .72s cubic-bezier(.22,1,.36,1),top .72s cubic-bezier(.22,1,.36,1),width .72s cubic-bezier(.22,1,.36,1),height .72s cubic-bezier(.22,1,.36,1),border-radius .72s cubic-bezier(.22,1,.36,1),opacity .28s ease;
 }
 
@@ -651,6 +666,13 @@ const PHOTO_NAMES = [
   'Screenshot_20261222_210407_Gallery.jpg'
 ];
 
+// Ajuste fino do foco do rosto em cada foto (horizontal vertical)
+const FRAME_POSITIONS = [
+  '50% 25%',
+  '50% 15%',
+  '50% 20%'
+];
+
 function buildCandidates(name){
   const clean = name.replace(/^\.\//, '');
   const base = clean.replace(/\.(jpg|jpeg|png|webp)$/i, '');
@@ -687,7 +709,10 @@ const resolvedPhotos = [null, null, null];
     resolvedPhotos[idx] = url;
     const img = document.getElementById('frameImg' + idx);
     const ph = document.getElementById('framePh' + idx);
-    if(img){ img.src = url; }
+    if(img){
+      img.src = url;
+      img.style.objectPosition = FRAME_POSITIONS[idx] || '50% 18%';
+    }
     if(ph){ ph.style.display = 'none'; }
   });
 });
@@ -842,7 +867,7 @@ function flyPhotoToLetter(src, fromEl, onDone){
   document.body.appendChild(fly);
 
   const targetW=Math.min(window.innerWidth-68,380);
-  const targetH=190;
+  const targetH=210;
   const targetLeft=(window.innerWidth-targetW)/2;
   const targetTop=Math.max(56,(window.innerHeight-targetH)/2 - 90);
 
@@ -894,6 +919,7 @@ function openPhotoOrb(idx){
     if(modalMode!=='orb' || !modal.classList.contains('show')) return;
     if(src){
       photo.src=src;
+      photo.style.objectPosition=FRAME_POSITIONS[idx] || '50% 18%';
       photo.classList.add('show');
       photo.onerror=()=>photo.classList.remove('show');
     }
@@ -943,9 +969,11 @@ function openEnvelope(){
   }
 
   const photo=document.getElementById('letterPhoto');
-  const src=resolvedPhotos[gifts[currentGift].photoIndex];
+  const photoIdx=gifts[currentGift].photoIndex;
+  const src=resolvedPhotos[photoIdx];
   if(src){
     photo.src=src;
+    photo.style.objectPosition=FRAME_POSITIONS[photoIdx] || '50% 18%';
     photo.classList.add('show');
     photo.onerror=()=>photo.classList.remove('show');
   }
