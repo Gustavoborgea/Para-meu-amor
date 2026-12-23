@@ -64,7 +64,7 @@ body{
   100%{transform:translateY(108vh) translateX(calc(var(--drift) * -0.4)) scale(.95);opacity:0}
 }
 
-main{position:relative;z-index:2;width:min(100% - 24px,740px);margin:auto;padding:38px 0 80px;text-align:center}
+main{position:relative;z-index:2;width:min(100% - 20px,800px);margin:auto;padding:38px 0 80px;text-align:center}
 
 .hero{
   min-height:100vh;display:flex;flex-direction:column;
@@ -120,14 +120,14 @@ button.ghost-reset{
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
 .tree-stage{
-  position:relative;width:100%;margin:14px auto 0;padding:22px 16px 28px;
-  border-radius:24px;
-  background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.2),transparent 45%),linear-gradient(180deg,#2c446b 0%,#5f7ca3 52%,#c9d8ea 85%,#eef4fb 100%);
+  position:relative;width:100%;margin:14px auto 0;padding:24px 16px 32px;
+  border-radius:26px;
+  background:radial-gradient(circle at 50% 42%,rgba(255,232,163,.24),transparent 52%),linear-gradient(180deg,#23395d 0%,#56759e 54%,#c5d6e8 86%,#eef4fb 100%);
   box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
   overflow:hidden;
 }
 .tree-stage:after{
-  content:"";position:absolute;left:-10%;right:-10%;bottom:-48px;height:106px;
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-48px;height:108px;
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
   border-radius:50%;z-index:1;
 }
@@ -143,7 +143,7 @@ button.ghost-reset{
 }
 .photo-frame-card.f-top{
   grid-column:1 / -1;
-  max-width:196px;
+  max-width:176px;
   --tilt:-2.5deg;
   transform:rotate(var(--tilt));
 }
@@ -159,15 +159,15 @@ button.ghost-reset{
 }
 .tree-center{
   grid-column:1 / -1;
-  width:min(100%,350px);
+  width:min(100%,455px);
   position:relative;
   z-index:2;
-  margin:4px 0 8px;
+  margin:2px 0 6px;
 }
 
-@media(min-width:620px){
+@media(min-width:640px){
   .tree-orbit{
-    grid-template-columns:190px minmax(220px,1fr) 190px;
+    grid-template-columns:168px minmax(360px,1fr) 168px;
     grid-template-rows:auto auto;
     gap:14px;
     align-items:center;
@@ -175,28 +175,29 @@ button.ghost-reset{
   .photo-frame-card.f-top{
     grid-column:1 / -1;
     grid-row:1;
-    max-width:205px;
+    max-width:184px;
     --tilt:-2deg;
-    margin-bottom:4px;
+    margin-bottom:2px;
   }
   .photo-frame-card.f-left{
     grid-column:1;
     grid-row:2;
     align-self:center;
-    max-width:190px;
+    max-width:168px;
     --tilt:-7deg;
   }
   .tree-center{
     grid-column:2;
     grid-row:2;
     width:100%;
+    max-width:none;
     margin:0;
   }
   .photo-frame-card.f-right{
     grid-column:3;
     grid-row:2;
     align-self:center;
-    max-width:190px;
+    max-width:168px;
     --tilt:7deg;
   }
 }
@@ -205,8 +206,8 @@ button.ghost-reset{
   appearance:none;
   border:1px solid var(--frame-border);
   border-radius:18px;
-  padding:8px 8px 10px;
-  width:100%;max-width:205px;
+  padding:7px 7px 9px;
+  width:100%;max-width:184px;
   background:var(--frame-bg);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
@@ -238,17 +239,20 @@ button.ghost-reset{
   font:bold 11px Arial,sans-serif;color:#fff8e9;padding:6px;
 }
 .photo-frame-label{
-  display:block;margin-top:8px;
+  display:block;margin-top:7px;
   font:600 11px Arial,sans-serif;
   color:#fff3cf;letter-spacing:.5px;
 }
 
-.tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 20px rgba(10,20,38,.38))}
+.tree-svg{
+  position:relative;z-index:2;width:100%;height:auto;display:block;
+  filter:drop-shadow(0 20px 26px rgba(6,14,30,.48));
+}
 .star-pulse{transform-origin:260px 62px;animation:starPulse 2.2s ease-in-out infinite alternate}
-@keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}to{transform:scale(1.1);filter:drop-shadow(0 0 24px #ffd859)}}
+@keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 10px #ffe99e)}to{transform:scale(1.12);filter:drop-shadow(0 0 28px #ffd859)}}
 .bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
 .bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
-@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.25)}}
+@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.28)}}
 
 .gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
@@ -455,110 +459,130 @@ button.ghost-reset{
         </button>
 
         <div class="tree-center">
-          <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal com bolinhas normais">
+          <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 540" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal iluminada">
             <defs>
               <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
-                <stop offset="50%" stop-color="#f3c64f" stop-opacity=".42"/>
+                <stop offset="0%" stop-color="#fffbe0" stop-opacity="1"/>
+                <stop offset="48%" stop-color="#f7ca52" stop-opacity=".55"/>
                 <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="treeAura" cx="50%" cy="55%" r="52%">
+                <stop offset="0%" stop-color="#ffe7a3" stop-opacity=".26"/>
+                <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fffbe0"/>
-                <stop offset="55%" stop-color="#f2c44d"/>
-                <stop offset="100%" stop-color="#a86b0d"/>
+                <stop offset="52%" stop-color="#f5c64e"/>
+                <stop offset="100%" stop-color="#9e6009"/>
               </linearGradient>
               <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#5ca457"/>
-                <stop offset="55%" stop-color="#2c6434"/>
-                <stop offset="100%" stop-color="#14331d"/>
+                <stop offset="0%" stop-color="#69b862"/>
+                <stop offset="55%" stop-color="#2e6f38"/>
+                <stop offset="100%" stop-color="#12301b"/>
               </linearGradient>
               <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#458744"/>
-                <stop offset="60%" stop-color="#214f2b"/>
-                <stop offset="100%" stop-color="#0f2817"/>
+                <stop offset="0%" stop-color="#4e994b"/>
+                <stop offset="60%" stop-color="#21552e"/>
+                <stop offset="100%" stop-color="#0d2515"/>
               </linearGradient>
               <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#d5e5f6"/>
+                <stop offset="100%" stop-color="#d7e7f8"/>
               </linearGradient>
               <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#3e2414"/>
-                <stop offset="45%" stop-color="#7c5035"/>
-                <stop offset="100%" stop-color="#2f1a0d"/>
+                <stop offset="0%" stop-color="#371e10"/>
+                <stop offset="45%" stop-color="#87583b"/>
+                <stop offset="100%" stop-color="#29150a"/>
               </linearGradient>
               <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#ff8c90"/><stop offset="45%" stop-color="#c9242b"/><stop offset="100%" stop-color="#690b10"/>
+                <stop offset="0%" stop-color="#ff999d"/><stop offset="45%" stop-color="#d1222a"/><stop offset="100%" stop-color="#69090e"/>
               </radialGradient>
               <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#fff4bd"/><stop offset="50%" stop-color="#e8b849"/><stop offset="100%" stop-color="#8b5a0b"/>
+                <stop offset="0%" stop-color="#fff7c9"/><stop offset="50%" stop-color="#ebb946"/><stop offset="100%" stop-color="#8a5708"/>
               </radialGradient>
               <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#b9dcff"/><stop offset="50%" stop-color="#4d82b3"/><stop offset="100%" stop-color="#1f3e61"/>
+                <stop offset="0%" stop-color="#cce6ff"/><stop offset="50%" stop-color="#4b86c2"/><stop offset="100%" stop-color="#1a3a5e"/>
               </radialGradient>
               <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
+                <stop offset="0%" stop-color="#ffe7ec"/><stop offset="55%" stop-color="#e89ba8"/><stop offset="100%" stop-color="#8c4955"/>
               </radialGradient>
             </defs>
 
-            <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
+            <circle cx="260" cy="295" r="220" fill="url(#treeAura)"/>
+            <ellipse cx="260" cy="508" rx="198" ry="22" fill="#9fb6cf" opacity=".48"/>
             <g fill="#6d899d" opacity=".42">
-              <polygon points="75,330 40,420 110,420"/><polygon points="120,350 92,425 148,425"/>
-              <polygon points="440,330 405,420 475,420"/><polygon points="395,350 368,425 422,425"/>
+              <polygon points="68,342 30,440 108,440"/><polygon points="118,365 88,445 148,445"/>
+              <polygon points="452,342 412,440 490,440"/><polygon points="402,365 372,445 432,445"/>
             </g>
 
-            <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
-            <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
+            <circle cx="260" cy="64" r="88" fill="url(#halo)"/>
+            <rect x="228" y="440" width="64" height="76" rx="8" fill="url(#bark)"/>
 
-            <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
-            <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
-            <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
-            <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
-            <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
+            <!-- Camadas cheias da árvore -->
+            <path d="M260 315 C195 375,100 434,34 474 C96 470,144 485,186 468 C222 486,298 486,334 468 C376 485,424 470,486 474 C420 434,325 375,260 315Z" fill="url(#branchB)"/>
+            <path d="M260 250 C200 308,118 364,60 402 C116 398,160 412,198 396 C230 412,290 412,322 396 C360 412,404 398,460 402 C402 364,320 308,260 250Z" fill="url(#branchA)"/>
+            <path d="M260 190 C210 244,138 294,92 328 C144 324,180 338,214 322 C240 338,280 338,306 322 C340 338,376 324,428 328 C382 294,310 244,260 190Z" fill="url(#branchB)"/>
+            <path d="M260 132 C220 178,166 220,128 250 C170 246,200 258,228 244 C248 258,272 258,292 244 C320 258,350 246,392 250 C354 220,300 178,260 132Z" fill="url(#branchA)"/>
+            <path d="M260 76 C234 116,198 148,168 176 C206 172,232 184,260 172 C288 184,314 172,352 176 C322 148,286 116,260 76Z" fill="#63b35c"/>
 
-            <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
-            <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
-            <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
-            <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
+            <!-- Neve sobre os galhos -->
+            <path d="M260 80 Q240 115 208 138 Q238 128 260 138 Q282 128 312 138 Q280 115 260 80Z" fill="url(#snowCap)" opacity=".92"/>
+            <path d="M154 226 Q206 206 260 218 Q314 206 366 226 Q312 220 260 232 Q208 220 154 226Z" fill="url(#snowCap)" opacity=".82"/>
+            <path d="M114 308 Q186 284 260 298 Q334 284 406 308 Q334 300 260 316 Q186 300 114 308Z" fill="url(#snowCap)" opacity=".78"/>
+            <path d="M74 394 Q166 366 260 384 Q354 366 446 394 Q354 384 260 404 Q166 384 74 394Z" fill="url(#snowCap)" opacity=".8"/>
 
-            <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
-              <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
-              <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
-              <path d="M122 306 Q260 348 398 304" stroke-width="3.6"/>
-              <path d="M92 380 Q260 428 428 378" stroke-width="3.8"/>
+            <!-- Guirlanda dourada -->
+            <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".9">
+              <path d="M186 168 Q260 202 334 166" stroke-width="3.6"/>
+              <path d="M144 244 Q260 286 376 242" stroke-width="4"/>
+              <path d="M108 326 Q260 374 412 324" stroke-width="4.2"/>
+              <path d="M72 412 Q260 464 448 410" stroke-width="4.5"/>
             </g>
 
+            <!-- Estrela dourada do topo -->
             <g class="star-pulse">
-              <polygon points="260,16 274,47 308,49 281,71 290,105 260,86 230,105 239,71 212,49 246,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.2"/>
-              <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
+              <polygon points="260,12 276,47 314,50 284,74 294,112 260,91 226,112 236,74 206,50 244,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.4"/>
+              <circle cx="260" cy="63" r="8" fill="#fffbe0" opacity=".82"/>
             </g>
 
-            <!-- Bolinhas normais da árvore -->
+            <!-- Bolinhas decorativas -->
             <g>
-              <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
-              <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
-              <circle cx="192" cy="222" r="15" fill="url(#ballGold)"/><circle cx="187" cy="217" r="4.2" fill="#fff" opacity=".72"/>
-              <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
-              <circle cx="326" cy="226" r="15" fill="url(#ballBlue)"/><circle cx="321" cy="221" r="4.2" fill="#fff" opacity=".7"/>
-              <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
-              <circle cx="260" cy="332" r="16" fill="url(#ballRed)"/><circle cx="255" cy="327" r="4.5" fill="#fff" opacity=".72"/>
-              <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
-              <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
-              <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
-              <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
-              <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
-              <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
+              <circle cx="222" cy="154" r="12.5" fill="url(#ballRed)"/><circle cx="218" cy="150" r="3.8" fill="#fff" opacity=".75"/>
+              <circle cx="298" cy="156" r="12" fill="url(#ballGold)"/><circle cx="294" cy="152" r="3.6" fill="#fff" opacity=".78"/>
+              <circle cx="182" cy="228" r="16" fill="url(#ballGold)"/><circle cx="177" cy="223" r="4.5" fill="#fff" opacity=".75"/>
+              <circle cx="260" cy="220" r="13.5" fill="url(#ballRed)"/><circle cx="255" cy="215" r="4" fill="#fff" opacity=".72"/>
+              <circle cx="336" cy="232" r="16" fill="url(#ballBlue)"/><circle cx="331" cy="227" r="4.5" fill="#fff" opacity=".74"/>
+              <circle cx="148" cy="312" r="16" fill="url(#ballGold)"/><circle cx="143" cy="307" r="4.5" fill="#fff" opacity=".75"/>
+              <circle cx="224" cy="318" r="14" fill="url(#ballRose)"/><circle cx="219" cy="313" r="4" fill="#fff" opacity=".72"/>
+              <circle cx="296" cy="322" r="15.5" fill="url(#ballRed)"/><circle cx="291" cy="317" r="4.4" fill="#fff" opacity=".72"/>
+              <circle cx="372" cy="316" r="15" fill="url(#ballBlue)"/><circle cx="367" cy="311" r="4.2" fill="#fff" opacity=".72"/>
+              <circle cx="108" cy="402" r="17" fill="url(#ballRed)"/><circle cx="103" cy="397" r="4.8" fill="#fff" opacity=".72"/>
+              <circle cx="184" cy="404" r="15.5" fill="url(#ballRose)"/><circle cx="179" cy="399" r="4.4" fill="#fff" opacity=".72"/>
+              <circle cx="260" cy="416" r="17.5" fill="url(#ballGold)"/><circle cx="255" cy="411" r="5" fill="#fff" opacity=".78"/>
+              <circle cx="336" cy="406" r="16" fill="url(#ballRed)"/><circle cx="331" cy="401" r="4.5" fill="#fff" opacity=".72"/>
+              <circle cx="412" cy="402" r="16" fill="url(#ballBlue)"/><circle cx="407" cy="397" r="4.5" fill="#fff" opacity=".72"/>
             </g>
 
-            <g fill="#fff4be">
-              <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
-              <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
-              <circle class="bulb b2" cx="174" cy="248" r="5.5"/><circle class="bulb" cx="236" cy="256" r="5"/>
-              <circle class="bulb b3" cx="294" cy="252" r="5.2"/><circle class="bulb b4" cx="352" cy="246" r="4.9"/>
-              <circle class="bulb" cx="144" cy="326" r="5.5"/><circle class="bulb b3" cx="210" cy="336" r="5.2"/>
-              <circle class="bulb b2" cx="272" cy="342" r="5.6"/><circle class="bulb b4" cx="332" cy="334" r="5.2"/>
-              <circle class="bulb" cx="384" cy="324" r="5"/><circle class="bulb b2" cx="112" cy="402" r="5.6"/>
-              <circle class="bulb b4" cx="182" cy="410" r="5.4"/><circle class="bulb b3" cx="250" cy="418" r="5.8"/>
-              <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
+            <!-- Luzinhas piscando -->
+            <g fill="#fff6c7">
+              <circle class="bulb" cx="244" cy="134" r="5.2"/><circle class="bulb b2" cx="278" cy="142" r="4.8"/>
+              <circle class="bulb b3" cx="204" cy="180" r="5.6"/><circle class="bulb b4" cx="318" cy="178" r="5.4"/>
+              <circle class="bulb b2" cx="164" cy="256" r="6"/><circle class="bulb" cx="228" cy="268" r="5.5"/>
+              <circle class="bulb b3" cx="294" cy="266" r="5.6"/><circle class="bulb b4" cx="356" cy="256" r="5.4"/>
+              <circle class="bulb" cx="128" cy="342" r="6"/><circle class="bulb b3" cx="198" cy="356" r="5.6"/>
+              <circle class="bulb b2" cx="264" cy="364" r="6.2"/><circle class="bulb b4" cx="332" cy="354" r="5.6"/>
+              <circle class="bulb" cx="394" cy="340" r="5.6"/><circle class="bulb b2" cx="88" cy="432" r="6.2"/>
+              <circle class="bulb b4" cx="160" cy="442" r="6"/><circle class="bulb b3" cx="234" cy="452" r="6.4"/>
+              <circle class="bulb" cx="308" cy="448" r="6"/><circle class="bulb b2" cx="382" cy="438" r="6"/><circle class="bulb b3" cx="436" cy="428" r="5.8"/>
+            </g>
+
+            <!-- Laço vermelho elegante no pé da árvore -->
+            <g transform="translate(260,444)">
+              <path d="M0 0 C-22 -16,-40 -6,-22 10 Z" fill="#d1222a"/>
+              <path d="M0 0 C22 -16,40 -6,22 10 Z" fill="#d1222a"/>
+              <path d="M-4 4 L-20 26 L-7 23 L0 10 Z" fill="#9c141b"/>
+              <path d="M4 4 L20 26 L7 23 L0 10 Z" fill="#9c141b"/>
+              <circle cx="0" cy="2" r="7.5" fill="#f5c64e" stroke="#fff7cf" stroke-width="1.6"/>
             </g>
           </svg>
         </div>
