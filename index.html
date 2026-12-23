@@ -119,7 +119,7 @@ button.ghost-reset{
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
 .tree-stage{
-  position:relative;width:min(100%,520px);margin:14px auto 0;padding:14px 12px 18px;
+  position:relative;width:min(100%,540px);margin:14px auto 0;padding:16px 14px 20px;
   border-radius:22px;
   background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.22),transparent 42%),linear-gradient(180deg,#3d567d 0%,#7f99bc 50%,#dce6f2 82%,#f5f8fc 100%);
   box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28);
@@ -130,33 +130,68 @@ button.ghost-reset{
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
   border-radius:50%;z-index:1;
 }
+
+/* Fotos em volta da árvore */
+.tree-orbit{
+  position:relative;z-index:3;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(122px,1fr));
+  gap:12px;
+  align-items:center;
+  justify-items:center;
+}
+.tree-center{
+  grid-column:1 / -1;
+  width:min(100%,450px);
+  position:relative;
+  z-index:2;
+}
+@media(min-width:560px){
+  .tree-orbit{
+    grid-template-columns:126px 1fr 126px;
+    grid-template-rows:auto auto;
+    gap:10px;
+  }
+  .photo-frame-card.f0{grid-column:1;grid-row:1;align-self:start;margin-top:26px;transform:rotate(-4deg)}
+  .tree-center{grid-column:2;grid-row:1 / span 2;width:100%}
+  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:26px;transform:rotate(4deg)}
+  .photo-frame-card.f2{grid-column:1 / -1;grid-row:2;margin-top:-26px;transform:rotate(-1.5deg)}
+}
+
+.photo-frame-card{
+  appearance:none;border:2px solid #ffe7a3;border-radius:14px;
+  padding:6px 6px 8px;width:100%;max-width:168px;
+  background:linear-gradient(160deg,#fff9e6,#e4c67c);
+  box-shadow:0 12px 26px rgba(7,17,38,.45);
+  cursor:pointer;text-align:center;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.photo-frame-card:hover{
+  transform:translateY(-4px) scale(1.04) rotate(0deg);
+  box-shadow:0 16px 32px rgba(255,231,163,.45);
+}
+.photo-frame-thumb{
+  width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;
+  background:radial-gradient(circle at 35% 30%,#9c5cff,#261047);
+  display:grid;place-items:center;
+}
+.photo-frame-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.photo-frame-placeholder{
+  font:bold 11px Arial,sans-serif;color:#fff8e9;padding:6px;
+}
+.photo-frame-label{
+  display:block;margin-top:6px;font:bold 11px Arial,sans-serif;
+  color:#3c2814;letter-spacing:.3px;
+}
+
 .tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 20px rgba(10,20,38,.38))}
 .star-pulse{transform-origin:260px 62px;animation:starPulse 2.2s ease-in-out infinite alternate}
 @keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}to{transform:scale(1.1);filter:drop-shadow(0 0 24px #ffd859)}}
 .bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
 .bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
 @keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.25)}}
-
-.photo-orb{cursor:pointer;transition:transform .25s ease}
-.photo-orb:hover{transform:scale(1.06)}
-.photo-orb-ring{
-  fill:none;stroke:#ffe7a3;stroke-width:3;
-  filter:drop-shadow(0 0 8px rgba(255,231,163,.9));
-}
-.photo-orb-badge{
-  font:bold 10px Arial,sans-serif;fill:#fff8e9;text-anchor:middle;
-  paint-order:stroke;stroke:#1a0d36;stroke-width:3px;
-}
-
-.orb-strip{
-  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:3;
-}
-.orb-chip{
-  font:bold 11px Arial,sans-serif;color:#fff2c2;background:rgba(17,12,38,.78);
-  border:1px solid rgba(255,231,163,.45);border-radius:999px;padding:6px 12px;
-  cursor:pointer;transition:transform .2s;
-}
-.orb-chip:hover{transform:translateY(-2px)}
 
 .gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
@@ -312,7 +347,7 @@ button.ghost-reset{
 .close{margin-top:18px}
 
 .photo-fly{
-  position:fixed;z-index:35;pointer-events:none;border-radius:999px;object-fit:cover;
+  position:fixed;z-index:35;pointer-events:none;border-radius:14px;object-fit:cover;
   border:3px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.95),0 18px 40px rgba(0,0,0,.65);
   transition:left .72s cubic-bezier(.22,1,.36,1),top .72s cubic-bezier(.22,1,.36,1),width .72s cubic-bezier(.22,1,.36,1),height .72s cubic-bezier(.22,1,.36,1),border-radius .72s cubic-bezier(.22,1,.36,1),opacity .28s ease;
 }
@@ -342,144 +377,142 @@ button.ghost-reset{
 
   <section id="christmas" class="reveal-section">
     <h2 class="section-title">Um Natal especial para você</h2>
-    <p class="section-sub">Toque nas bolinhas-foto da árvore para ver memórias — e abra os 3 presentes, um de cada vez! ✨</p>
+    <p class="section-sub">Toque nas fotos em volta da árvore para ver memórias — e abra os 3 presentes, um de cada vez! ✨</p>
 
     <div class="tree-stage">
-      <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada com bolinhas de fotos">
-        <defs>
-          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
-            <stop offset="50%" stop-color="#f3c64f" stop-opacity=".42"/>
-            <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fffbe0"/>
-            <stop offset="55%" stop-color="#f2c44d"/>
-            <stop offset="100%" stop-color="#a86b0d"/>
-          </linearGradient>
-          <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5ca457"/>
-            <stop offset="55%" stop-color="#2c6434"/>
-            <stop offset="100%" stop-color="#14331d"/>
-          </linearGradient>
-          <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#458744"/>
-            <stop offset="60%" stop-color="#214f2b"/>
-            <stop offset="100%" stop-color="#0f2817"/>
-          </linearGradient>
-          <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#d5e5f6"/>
-          </linearGradient>
-          <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#3e2414"/>
-            <stop offset="45%" stop-color="#7c5035"/>
-            <stop offset="100%" stop-color="#2f1a0d"/>
-          </linearGradient>
-          <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#ff8c90"/><stop offset="45%" stop-color="#c9242b"/><stop offset="100%" stop-color="#690b10"/>
-          </radialGradient>
-          <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#fff4bd"/><stop offset="50%" stop-color="#e8b849"/><stop offset="100%" stop-color="#8b5a0b"/>
-          </radialGradient>
-          <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#b9dcff"/><stop offset="50%" stop-color="#4d82b3"/><stop offset="100%" stop-color="#1f3e61"/>
-          </radialGradient>
-          <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
-          </radialGradient>
-          <radialGradient id="orbFallback" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#9c5cff"/><stop offset="100%" stop-color="#261047"/>
-          </radialGradient>
+      <div class="tree-orbit">
+        <button type="button" class="photo-frame-card f0" id="frameCard0" onclick="openPhotoOrb(0)" aria-label="Abrir memória 1">
+          <div class="photo-frame-thumb">
+            <img id="frameImg0" alt="Memória 1">
+            <span class="photo-frame-placeholder" id="framePh0">Foto 1</span>
+          </div>
+          <span class="photo-frame-label">Nosso começo 💙</span>
+        </button>
 
-          <clipPath id="orbClip0"><circle cx="192" cy="222" r="24"/></clipPath>
-          <clipPath id="orbClip1"><circle cx="326" cy="226" r="24"/></clipPath>
-          <clipPath id="orbClip2"><circle cx="260" cy="332" r="26"/></clipPath>
-        </defs>
+        <div class="tree-center">
+          <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal com bolinhas normais">
+            <defs>
+              <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
+                <stop offset="50%" stop-color="#f3c64f" stop-opacity=".42"/>
+                <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffbe0"/>
+                <stop offset="55%" stop-color="#f2c44d"/>
+                <stop offset="100%" stop-color="#a86b0d"/>
+              </linearGradient>
+              <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5ca457"/>
+                <stop offset="55%" stop-color="#2c6434"/>
+                <stop offset="100%" stop-color="#14331d"/>
+              </linearGradient>
+              <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#458744"/>
+                <stop offset="60%" stop-color="#214f2b"/>
+                <stop offset="100%" stop-color="#0f2817"/>
+              </linearGradient>
+              <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#d5e5f6"/>
+              </linearGradient>
+              <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3e2414"/>
+                <stop offset="45%" stop-color="#7c5035"/>
+                <stop offset="100%" stop-color="#2f1a0d"/>
+              </linearGradient>
+              <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#ff8c90"/><stop offset="45%" stop-color="#c9242b"/><stop offset="100%" stop-color="#690b10"/>
+              </radialGradient>
+              <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff4bd"/><stop offset="50%" stop-color="#e8b849"/><stop offset="100%" stop-color="#8b5a0b"/>
+              </radialGradient>
+              <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#b9dcff"/><stop offset="50%" stop-color="#4d82b3"/><stop offset="100%" stop-color="#1f3e61"/>
+              </radialGradient>
+              <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
+              </radialGradient>
+            </defs>
 
-        <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
-        <g fill="#6d899d" opacity=".42">
-          <polygon points="75,330 40,420 110,420"/><polygon points="120,350 92,425 148,425"/>
-          <polygon points="440,330 405,420 475,420"/><polygon points="395,350 368,425 422,425"/>
-        </g>
+            <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
+            <g fill="#6d899d" opacity=".42">
+              <polygon points="75,330 40,420 110,420"/><polygon points="120,350 92,425 148,425"/>
+              <polygon points="440,330 405,420 475,420"/><polygon points="395,350 368,425 422,425"/>
+            </g>
 
-        <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
-        <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
+            <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
+            <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
 
-        <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
-        <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
-        <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
-        <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
-        <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
+            <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
+            <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
+            <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
+            <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
+            <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
 
-        <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
-        <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
-        <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
-        <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
+            <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
+            <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
+            <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
+            <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
 
-        <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
-          <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
-          <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
-          <path d="M122 306 Q260 348 398 304" stroke-width="3.6"/>
-          <path d="M92 380 Q260 428 428 378" stroke-width="3.8"/>
-        </g>
+            <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
+              <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
+              <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
+              <path d="M122 306 Q260 348 398 304" stroke-width="3.6"/>
+              <path d="M92 380 Q260 428 428 378" stroke-width="3.8"/>
+            </g>
 
-        <g class="star-pulse">
-          <polygon points="260,16 274,47 308,49 281,71 290,105 260,86 230,105 239,71 212,49 246,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.2"/>
-          <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
-        </g>
+            <g class="star-pulse">
+              <polygon points="260,16 274,47 308,49 281,71 290,105 260,86 230,105 239,71 212,49 246,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.2"/>
+              <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
+            </g>
 
-        <g>
-          <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
-          <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
-          <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
-          <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
-          <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
-          <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
-          <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
-          <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
-          <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
-          <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
-        </g>
+            <!-- Bolinhas normais da árvore -->
+            <g>
+              <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
+              <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
+              <circle cx="192" cy="222" r="15" fill="url(#ballGold)"/><circle cx="187" cy="217" r="4.2" fill="#fff" opacity=".72"/>
+              <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
+              <circle cx="326" cy="226" r="15" fill="url(#ballBlue)"/><circle cx="321" cy="221" r="4.2" fill="#fff" opacity=".7"/>
+              <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
+              <circle cx="260" cy="332" r="16" fill="url(#ballRed)"/><circle cx="255" cy="327" r="4.5" fill="#fff" opacity=".72"/>
+              <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
+              <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
+              <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
+              <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
+              <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
+              <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
+            </g>
 
-        <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
-          <circle cx="192" cy="222" r="24" fill="url(#orbFallback)"/>
-          <image id="orbImg0" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
-          <circle class="photo-orb-ring" cx="192" cy="222" r="24"/>
-          <text class="photo-orb-badge" x="192" y="256">Foto 1</text>
-        </g>
+            <g fill="#fff4be">
+              <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
+              <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
+              <circle class="bulb b2" cx="174" cy="248" r="5.5"/><circle class="bulb" cx="236" cy="256" r="5"/>
+              <circle class="bulb b3" cx="294" cy="252" r="5.2"/><circle class="bulb b4" cx="352" cy="246" r="4.9"/>
+              <circle class="bulb" cx="144" cy="326" r="5.5"/><circle class="bulb b3" cx="210" cy="336" r="5.2"/>
+              <circle class="bulb b2" cx="272" cy="342" r="5.6"/><circle class="bulb b4" cx="332" cy="334" r="5.2"/>
+              <circle class="bulb" cx="384" cy="324" r="5"/><circle class="bulb b2" cx="112" cy="402" r="5.6"/>
+              <circle class="bulb b4" cx="182" cy="410" r="5.4"/><circle class="bulb b3" cx="250" cy="418" r="5.8"/>
+              <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
+            </g>
+          </svg>
+        </div>
 
-        <g class="photo-orb" id="orb1" role="button" tabindex="0" aria-label="Abrir memória 2 na árvore" onclick="openPhotoOrb(1)">
-          <circle cx="326" cy="226" r="24" fill="url(#orbFallback)"/>
-          <image id="orbImg1" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
-          <circle class="photo-orb-ring" cx="326" cy="226" r="24"/>
-          <text class="photo-orb-badge" x="326" y="260">Foto 2</text>
-        </g>
+        <button type="button" class="photo-frame-card f1" id="frameCard1" onclick="openPhotoOrb(1)" aria-label="Abrir memória 2">
+          <div class="photo-frame-thumb">
+            <img id="frameImg1" alt="Memória 2">
+            <span class="photo-frame-placeholder" id="framePh1">Foto 2</span>
+          </div>
+          <span class="photo-frame-label">Detalhes ✨</span>
+        </button>
 
-        <g class="photo-orb" id="orb2" role="button" tabindex="0" aria-label="Abrir memória 3 na árvore" onclick="openPhotoOrb(2)">
-          <circle cx="260" cy="332" r="26" fill="url(#orbFallback)"/>
-          <image id="orbImg2" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
-          <circle class="photo-orb-ring" cx="260" cy="332" r="26"/>
-          <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
-        </g>
-
-        <g fill="#fff4be">
-          <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
-          <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
-          <circle class="bulb b2" cx="174" cy="248" r="5.5"/><circle class="bulb" cx="236" cy="256" r="5"/>
-          <circle class="bulb b3" cx="294" cy="252" r="5.2"/><circle class="bulb b4" cx="352" cy="246" r="4.9"/>
-          <circle class="bulb" cx="144" cy="326" r="5.5"/><circle class="bulb b3" cx="210" cy="336" r="5.2"/>
-          <circle class="bulb b2" cx="272" cy="342" r="5.6"/><circle class="bulb b4" cx="332" cy="334" r="5.2"/>
-          <circle class="bulb" cx="384" cy="324" r="5"/><circle class="bulb b2" cx="112" cy="402" r="5.6"/>
-          <circle class="bulb b4" cx="182" cy="410" r="5.4"/><circle class="bulb b3" cx="250" cy="418" r="5.8"/>
-          <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
-        </g>
-      </svg>
-
-      <div class="orb-strip">
-        <button type="button" class="orb-chip" onclick="openPhotoOrb(0)">📷 Foto 1</button>
-        <button type="button" class="orb-chip" onclick="openPhotoOrb(1)">📷 Foto 2</button>
-        <button type="button" class="orb-chip" onclick="openPhotoOrb(2)">📷 Foto 3</button>
+        <button type="button" class="photo-frame-card f2" id="frameCard2" onclick="openPhotoOrb(2)" aria-label="Abrir memória 3">
+          <div class="photo-frame-thumb">
+            <img id="frameImg2" alt="Memória 3">
+            <span class="photo-frame-placeholder" id="framePh2">Foto 3</span>
+          </div>
+          <span class="photo-frame-label">Na árvore 🎄</span>
+        </button>
       </div>
     </div>
 
@@ -650,27 +683,26 @@ const resolvedPhotos = [null, null, null];
   loadImageWithFallback(idx, url => {
     if(!url) return;
     resolvedPhotos[idx] = url;
-    const svgImg = document.getElementById('orbImg' + idx);
-    if(svgImg) svgImg.setAttribute('href', url);
+    const img = document.getElementById('frameImg' + idx);
+    const ph = document.getElementById('framePh' + idx);
+    if(img){ img.src = url; }
+    if(ph){ ph.style.display = 'none'; }
   });
 });
 
 const PHOTO_ORBS = [
   {
     index: 0,
-    cx: 192, cy: 222, r: 24,
     title: 'Nosso começo 💙',
-    text: 'Essa bolinha guarda um pedaço do nosso começo. Cada sorriso seu faz este Natal ter outro brilho.'
+    text: 'Essa foto guarda um pedaço do nosso começo. Cada sorriso seu faz este Natal ter outro brilho.'
   },
   {
     index: 1,
-    cx: 326, cy: 226, r: 24,
     title: 'Detalhes que eu amo ✨',
     text: 'Amo os nossos momentos simples, as conversas e o jeito único que você tem de tornar tudo mais leve.'
   },
   {
     index: 2,
-    cx: 260, cy: 332, r: 26,
     title: 'Para sempre na árvore 🎄',
     text: 'Que esta memória seja só uma entre centenas de outras que ainda vamos construir juntos.'
   }
@@ -794,29 +826,16 @@ function reopenGifts(){
   document.getElementById('christmas').scrollIntoView({behavior:'smooth'});
 }
 
-function getOrbScreenRect(index){
-  const svg=document.getElementById('treeSvg');
-  const orb=PHOTO_ORBS[index];
-  const rect=svg.getBoundingClientRect();
-  const scaleX=rect.width/520;
-  const scaleY=rect.height/520;
-  const r=orb.r*Math.min(scaleX,scaleY);
-  return {
-    left: rect.left + orb.cx*scaleX - r,
-    top: rect.top + orb.cy*scaleY - r,
-    size: r*2
-  };
-}
-
-function flyPhotoToLetter(src, fromRect, onDone){
-  if(!src){if(onDone)onDone();return;}
+function flyPhotoToLetter(src, fromEl, onDone){
+  if(!src || !fromEl){if(onDone)onDone();return;}
+  const rect=fromEl.getBoundingClientRect();
   const fly=document.createElement('img');
   fly.src=src;
   fly.className='photo-fly';
-  fly.style.left=fromRect.left+'px';
-  fly.style.top=fromRect.top+'px';
-  fly.style.width=fromRect.size+'px';
-  fly.style.height=fromRect.size+'px';
+  fly.style.left=rect.left+'px';
+  fly.style.top=rect.top+'px';
+  fly.style.width=rect.width+'px';
+  fly.style.height=rect.height+'px';
   fly.onerror=()=>{fly.remove();if(onDone)onDone();};
   document.body.appendChild(fly);
 
@@ -846,7 +865,7 @@ function openPhotoOrb(idx){
   pendingFinaleAfterClose=false;
   const orb=PHOTO_ORBS[idx];
   const src=resolvedPhotos[idx];
-  const fromRect=getOrbScreenRect(idx);
+  const cardEl=document.getElementById('frameCard'+idx);
   playChime([523.25,659.25,783.99]);
 
   const modal=document.getElementById('modal');
@@ -858,7 +877,7 @@ function openPhotoOrb(idx){
   envelope.style.display='none';
   letter.classList.remove('show');
   photo.classList.remove('show');
-  document.getElementById('caption').textContent='Descendo da bolinha da árvore para a memória... ✨';
+  document.getElementById('caption').textContent='Abrindo a memória em volta da árvore... ✨';
   document.getElementById('giftTitle').textContent=orb.title;
   document.getElementById('giftText').textContent=orb.text;
   const key='orb_'+idx;
@@ -869,7 +888,7 @@ function openPhotoOrb(idx){
   document.getElementById('giftReadAt').textContent=`Memória vista às ${readTimes[key]}`;
   document.body.style.overflow='hidden';
 
-  flyPhotoToLetter(src, fromRect, ()=>{
+  flyPhotoToLetter(src, cardEl, ()=>{
     if(modalMode!=='orb' || !modal.classList.contains('show')) return;
     if(src){
       photo.src=src;
@@ -877,7 +896,7 @@ function openPhotoOrb(idx){
       photo.onerror=()=>photo.classList.remove('show');
     }
     letter.classList.add('show');
-    document.getElementById('caption').textContent='Memória da árvore aberta 📷';
+    document.getElementById('caption').textContent='Memória aberta 📷';
   });
 }
 
