@@ -102,7 +102,7 @@ button.secondary{
 button.ghost-reset{
   font:bold 11px Arial,sans-serif;letter-spacing:.8px;padding:7px 14px;
   background:rgba(255,255,255,.08);color:#dce6f8;border-color:rgba(255,255,255,.28);
-  box-shadow:none;margin-top:10px;
+  box-shadow:none;margin-top:16px;
 }
 .continue{margin-top:34px;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
@@ -119,48 +119,50 @@ button.ghost-reset{
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
 .tree-stage{
-  position:relative;width:min(100%,540px);margin:14px auto 0;padding:16px 14px 20px;
+  position:relative;width:min(100%,620px);margin:14px auto 0;padding:18px 14px 26px;
   border-radius:22px;
   background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.22),transparent 42%),linear-gradient(180deg,#3d567d 0%,#7f99bc 50%,#dce6f2 82%,#f5f8fc 100%);
   box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28);
   overflow:hidden;
 }
 .tree-stage:after{
-  content:"";position:absolute;left:-10%;right:-10%;bottom:-38px;height:96px;
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-44px;height:102px;
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
   border-radius:50%;z-index:1;
 }
 
-/* Fotos em volta da árvore */
+/* 3 fotos em volta da árvore sem sobrepor nada */
 .tree-orbit{
   position:relative;z-index:3;
   display:grid;
-  grid-template-columns:repeat(2,minmax(122px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
   align-items:center;
   justify-items:center;
 }
 .tree-center{
   grid-column:1 / -1;
-  width:min(100%,450px);
+  width:min(100%,410px);
   position:relative;
   z-index:2;
+  margin:4px 0 8px;
 }
-@media(min-width:560px){
+@media(min-width:580px){
   .tree-orbit{
-    grid-template-columns:126px 1fr 126px;
+    grid-template-columns:142px 1fr 142px;
     grid-template-rows:auto auto;
-    gap:10px;
+    gap:12px;
+    align-items:end;
   }
-  .photo-frame-card.f0{grid-column:1;grid-row:1;align-self:start;margin-top:26px;transform:rotate(-4deg)}
-  .tree-center{grid-column:2;grid-row:1 / span 2;width:100%}
-  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:26px;transform:rotate(4deg)}
-  .photo-frame-card.f2{grid-column:1 / -1;grid-row:2;margin-top:-26px;transform:rotate(-1.5deg)}
+  .photo-frame-card.f0{grid-column:1;grid-row:1;align-self:start;margin-top:24px;transform:rotate(-3deg)}
+  .tree-center{grid-column:2;grid-row:1 / span 2;width:100%;margin:0}
+  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:24px;transform:rotate(3deg)}
+  .photo-frame-card.f2{grid-column:3;grid-row:2;align-self:end;margin-bottom:18px;transform:rotate(-2deg)}
 }
 
 .photo-frame-card{
   appearance:none;border:2px solid #ffe7a3;border-radius:14px;
-  padding:6px 6px 8px;width:100%;max-width:168px;
+  padding:6px 6px 8px;width:100%;max-width:172px;
   background:linear-gradient(160deg,#fff9e6,#e4c67c);
   box-shadow:0 12px 26px rgba(7,17,38,.45);
   cursor:pointer;text-align:center;
@@ -176,7 +178,7 @@ button.ghost-reset{
   display:grid;place-items:center;
 }
 .photo-frame-thumb img{
-  width:100%;height:100%;object-fit:cover;display:block;
+  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
 }
 .photo-frame-placeholder{
   font:bold 11px Arial,sans-serif;color:#fff8e9;padding:6px;
@@ -195,7 +197,7 @@ button.ghost-reset{
 
 .gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
-.gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:-46px}
+.gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:6px}
 .gift-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .gift-btn{
   position:relative;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
@@ -220,7 +222,7 @@ button.ghost-reset{
 }
 .read-stamp.show{opacity:1;transform:none}
 
-.finish-wrap{margin-top:34px;display:none}
+.finish-wrap{margin-top:26px;display:none}
 .finish-wrap.show{display:block;animation:fade .5s ease}
 
 #finale{
