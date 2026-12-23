@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071126">
+<title>Para Carla 💙</title>
+
+<!-- Pré-visualização para WhatsApp / redes sociais -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Para Carla 💙 · Surpresa de Natal">
+<meta property="og:description" content="Preparei uma árvore cheia de presentes e cartinhas especiais para você.">
+<meta property="og:url" content="https://gustavoborgea.github.io/Para-carla/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Para Carla 💙 · Surpresa de Natal">
+<meta name="twitter:description" content="Preparei uma árvore cheia de presentes e cartinhas especiais para você.">
+
+<style>
+:root{
+  --night:#071126;--blue:#10254c;--gold:#ffe7a3;--cream:#fff8e9;--ink:#493c36;
+  --neon-purple:#b44cff;--deep-purple:#261047;--mid-purple:#4a1c82;--red:#9b1f24;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;
+  background:radial-gradient(ellipse at 50% 10%,#263d73 0,#10244b 36%,#071126 78%);
+  overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;transition:transform .25s ease-out}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:12;display:none}
+#fireworks.active{display:block}
+.star{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:#fff6d5;box-shadow:0 0 9px 2px #fff5c2;
+  animation:twinkle var(--dur) ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.18;transform:scale(.65)}to{opacity:1;transform:scale(1.35)}}
+.shooting-star{
+  position:fixed;z-index:1;width:110px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,247,205,0),rgba(255,247,205,.95),#fff);
+  border-radius:999px;filter:drop-shadow(0 0 8px #ffe7a3);
+  animation:shoot var(--sdur,1.1s) ease-out forwards;
+}
+@keyframes shoot{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg) scale(.6)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--dx,320px),var(--dy,190px),0) rotate(-28deg) scale(1)}
+}
+.snow{
+  position:fixed;top:-12px;z-index:5;color:#fff;pointer-events:none;
+  text-shadow:0 0 7px #fff;animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.heart-drop{
+  position:fixed;top:-24px;z-index:14;pointer-events:none;
+  animation:heartFall linear forwards;
+  filter:drop-shadow(0 0 8px rgba(130,200,255,.65));
+}
+@keyframes heartFall{
+  0%{transform:translateY(0) translateX(0) scale(.85);opacity:1}
+  50%{transform:translateY(52vh) translateX(var(--drift)) scale(1.1);opacity:1}
+  100%{transform:translateY(108vh) translateX(calc(var(--drift) * -0.4)) scale(.95);opacity:0}
+}
+
+main{position:relative;z-index:2;width:min(100% - 28px,680px);margin:auto;padding:38px 0 80px;text-align:center}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:24px 0 48px;
+}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e2d3a6}
+h1{font-size:clamp(36px,9vw,58px);font-weight:normal;color:#fff0c8;margin:12px 0 7px;text-shadow:0 0 24px #ffe6a455}
+.sub{font:13px Arial,sans-serif;letter-spacing:1px;color:#cbd5ee}
+
+.intro{
+  margin:34px auto 0;width:100%;max-width:540px;padding:32px 26px 28px;
+  border:1px solid #d8c58b88;border-radius:8px;
+  background:linear-gradient(145deg,#fff9ec,#f0e1c4);color:var(--ink);
+  box-shadow:0 18px 55px #0008;position:relative;animation:float 4s ease-in-out infinite;
+}
+.intro:before{
+  content:"✦";position:absolute;top:-17px;left:calc(50% - 15px);
+  width:30px;height:30px;border-radius:50%;background:#f5e5b8;color:#9d7841;
+  display:grid;place-items:center;font-size:18px;box-shadow:0 0 20px #ffe6a0;
+}
+@keyframes float{50%{transform:translateY(-7px)}}
+.intro h2{font-size:27px;font-weight:normal;color:#8d6943;margin:5px 0 18px}
+.intro p{font-size:16px;line-height:1.85;text-align:left;margin:0 0 12px}
+.signature{text-align:right!important;font-style:italic;color:#8d6943;margin-top:20px!important}
+
+button{
+  font:bold 12px Arial,sans-serif;letter-spacing:1.3px;border:1px solid #f4dda0;
+  border-radius:30px;padding:15px 24px;background:linear-gradient(135deg,#ffefc6,#d8b96f);
+  color:#152348;cursor:pointer;box-shadow:0 8px 24px #0005;
+  transition:transform .25s,box-shadow .25s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
+button.secondary{
+  background:rgba(255,255,255,.12);color:#fff2c2;border-color:rgba(255,231,163,.55);
+}
+button.ghost-reset{
+  font:bold 11px Arial,sans-serif;letter-spacing:.8px;padding:7px 14px;
+  background:rgba(255,255,255,.08);color:#dce6f8;border-color:rgba(255,255,255,.28);
+  box-shadow:none;margin-top:10px;
+}
+.continue{margin-top:34px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
+
+.reveal-section{
+  display:none;opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal-section.unlocked{display:block}
+.reveal-section.visible{opacity:1;transform:none}
+
+#christmas{padding-top:64px;min-height:100vh;scroll-margin-top:16px}
+.section-title{font-size:clamp(28px,7vw,42px);font-weight:normal;color:#ffedc1;margin:0 0 8px}
+.section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
+
+.tree-stage{
+  position:relative;width:min(100%,520px);margin:14px auto 0;padding:14px 12px 18px;
+  border-radius:22px;
+  background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.22),transparent 42%),linear-gradient(180deg,#3d567d 0%,#7f99bc 50%,#dce6f2 82%,#f5f8fc 100%);
+  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28);
+  overflow:hidden;
+}
+.tree-stage:after{
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-38px;height:96px;
+  background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
+  border-radius:50%;z-index:1;
+}
+.tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 20px rgba(10,20,38,.38))}
+.star-pulse{transform-origin:260px 62px;animation:starPulse 2.2s ease-in-out infinite alternate}
+@keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}to{transform:scale(1.1);filter:drop-shadow(0 0 24px #ffd859)}}
+.bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
+.bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
+@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.25)}}
+
+.photo-orb{cursor:pointer;transition:transform .25s ease}
+.photo-orb:hover{transform:scale(1.06)}
+.photo-orb-ring{
+  fill:none;stroke:#ffe7a3;stroke-width:3;
+  filter:drop-shadow(0 0 8px rgba(255,231,163,.9));
+}
+.photo-orb-badge{
+  font:bold 10px Arial,sans-serif;fill:#fff8e9;text-anchor:middle;
+  paint-order:stroke;stroke:#1a0d36;stroke-width:3px;
+}
+
+.orb-strip{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:3;
+}
+.orb-chip{
+  font:bold 11px Arial,sans-serif;color:#fff2c2;background:rgba(17,12,38,.78);
+  border:1px solid rgba(255,231,163,.45);border-radius:999px;padding:6px 12px;
+  cursor:pointer;transition:transform .2s;
+}
+.orb-chip:hover{transform:translateY(-2px)}
+
+.gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
+.gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
+.gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:-46px}
+.gift-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gift-btn{
+  position:relative;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
+  animation:giftFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 16px 18px rgba(6,15,35,.52));transition:transform .28s ease,opacity .3s ease;
+}
+.gift-wrap:nth-child(2) .gift-btn{animation-delay:.45s}
+.gift-wrap:nth-child(3) .gift-btn{animation-delay:.9s}
+.gift-btn:hover{box-shadow:none;transform:translateY(-12px) scale(1.06)}
+.gift-btn.opened::after{
+  content:"✓";position:absolute;top:2px;right:8px;width:28px;height:28px;border-radius:50%;
+  background:#228b5b;color:#fff;font:bold 15px/28px Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.gift-btn svg{display:block;width:clamp(116px,29vw,160px);height:auto}
+@keyframes giftFloat{50%{transform:translateY(-7px)}}
+.read-stamp{
+  font:bold 10px Arial,sans-serif;letter-spacing:.6px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(34,139,91,.22);border:1px solid rgba(156,242,200,.65);
+  color:#c8ffe4;min-height:22px;display:inline-flex;align-items:center;
+  opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;
+}
+.read-stamp.show{opacity:1;transform:none}
+
+.finish-wrap{margin-top:34px;display:none}
+.finish-wrap.show{display:block;animation:fade .5s ease}
+
+#finale{
+  position:relative;z-index:13;padding:72px 18px 60px;margin-top:36px;border-radius:20px;
+  background:radial-gradient(circle at 50% 25%,rgba(255,228,150,.18),rgba(7,17,38,.92) 72%);
+  border:1px solid rgba(255,231,163,.35);box-shadow:0 24px 70px rgba(0,0,0,.65);scroll-margin-top:20px;
+}
+.finale-title{
+  font-size:clamp(42px,11vw,76px);font-weight:normal;color:#fff2c2;margin:0 0 10px;
+  text-shadow:0 0 28px rgba(255,220,120,.7),0 0 60px rgba(255,110,130,.35);animation:finalePop .9s ease both;
+}
+.love-line{
+  font-size:clamp(34px,9.5vw,60px);font-style:italic;font-weight:normal;color:#ffd6f5;
+  margin:6px 0 18px;opacity:0;transform:translateY(16px) scale(.92);
+  text-shadow:0 0 24px rgba(217,123,255,.85),0 0 48px rgba(112,161,255,.55);
+  transition:opacity .85s ease,transform .85s ease;
+}
+.love-line.show{opacity:1;transform:translateY(0) scale(1)}
+@keyframes finalePop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.finale-sub{font-size:17px;line-height:1.7;color:#e7eefc;max-width:480px;margin:0 auto 28px}
+.timer-box{
+  display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:18px 32px;border-radius:16px;
+  background:rgba(12,26,56,.85);border:1px solid rgba(255,231,163,.45);box-shadow:0 12px 35px rgba(0,0,0,.45);
+}
+.timer-label{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e2d3a6}
+.timer-value{font-family:'Courier New',monospace;font-size:clamp(38px,10vw,64px);font-weight:bold;color:#ffe7a3;letter-spacing:4px;text-shadow:0 0 20px rgba(255,231,163,.5)}
+.actions-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.heart-counter{font:12px Arial,sans-serif;color:#d6e4ff;margin-top:14px;letter-spacing:.6px}
+
+.reply-card{
+  margin:30px auto 0;max-width:480px;padding:24px 20px;border-radius:14px;
+  background:rgba(17,12,38,.86);border:1px solid rgba(240,201,105,.5);
+  box-shadow:0 0 24px rgba(180,76,255,.22);text-align:left;
+}
+.reply-card h3{margin:0 0 6px;font-size:20px;font-weight:normal;color:#ffe7a3;text-align:center}
+.reply-note{margin:0 0 14px;font:12px Arial,sans-serif;color:#cbb9e6;text-align:center;line-height:1.5}
+.reply-card textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:10px;resize:vertical;
+  border:1px solid rgba(217,123,255,.45);background:rgba(7,17,38,.9);color:#fff8e9;
+  font:15px/1.6 Georgia,serif;outline:none;
+}
+.reply-card textarea:focus{border-color:#ffe7a3;box-shadow:0 0 0 3px rgba(255,231,163,.16)}
+.reply-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.reply-status{margin-top:10px;font:12px Arial,sans-serif;color:#9cf2c8;text-align:center;min-height:18px}
+
+.footer{margin-top:52px;color:#aab6d6;font:10px Arial,sans-serif;letter-spacing:2px}
+
+.modal{
+  position:fixed;inset:0;z-index:20;background:#050312e8;
+  display:none;place-items:center;padding:20px;backdrop-filter:blur(8px);
+}
+.modal.show{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-inner{width:min(100%,440px);text-align:center}
+.modal-caption{color:#f3dcff;font:12px Arial,sans-serif;margin-bottom:14px;text-shadow:0 0 12px rgba(180,76,255,.55)}
+
+.envelope{
+  position:relative;width:min(86vw,340px);height:218px;
+  margin:0 auto 20px;
+  background:linear-gradient(155deg,#2a104f,#130728);
+  border:1.5px solid #f0c969;border-radius:10px;
+  box-shadow:0 0 0 2px rgba(180,76,255,.35),0 0 28px rgba(180,76,255,.55),0 0 54px rgba(240,201,105,.22),0 22px 50px rgba(0,0,0,.7);
+  cursor:pointer;perspective:900px;overflow:hidden;
+}
+.envelope-inside{position:absolute;inset:0;background:linear-gradient(180deg,#5b189a,#280949)}
+.envelope-sides{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(146deg,transparent 49.5%,rgba(66,22,122,.96) 50%) left/50% 100% no-repeat,
+    linear-gradient(214deg,transparent 49.5%,rgba(44,13,88,.98) 50%) right/50% 100% no-repeat;
+}
+.envelope-sides:after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(146deg,transparent 49.2%,rgba(255,222,135,.55) 49.9%,transparent 50.6%) left/50% 100% no-repeat,
+    linear-gradient(214deg,transparent 49.2%,rgba(255,222,135,.55) 49.9%,transparent 50.6%) right/50% 100% no-repeat;
+}
+.envelope-bottom{
+  position:absolute;left:0;right:0;bottom:0;height:63%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,#3b1270,#1c0838);clip-path:polygon(0 100%,50% 13%,100% 100%);
+  border-top:1px solid #f2cf78;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;
+}
+.envelope-name{font-style:italic;font-size:22px;color:#ffe9a8;text-shadow:0 0 12px rgba(255,225,130,.65),0 0 22px rgba(180,76,255,.8)}
+.flap{
+  position:absolute;z-index:4;top:0;left:0;width:100%;height:59%;
+  background:linear-gradient(165deg,#7a26d6,#38106b 75%);clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .8s cubic-bezier(.4,0,.2,1);
+  filter:drop-shadow(0 0 8px rgba(180,76,255,.7));
+}
+.flap:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,235,175,.55),transparent 55%);pointer-events:none}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.wax-seal{
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff0b8,#e0b143 58%,#8d5d12);border:2px solid #fff4c9;
+  box-shadow:0 0 16px rgba(255,225,130,.85),0 0 32px rgba(180,76,255,.75),0 6px 14px rgba(0,0,0,.5);
+  display:grid;place-items:center;color:#270c47;font-size:22px;font-weight:bold;
+  transition:opacity .3s,transform .35s;
+}
+.envelope.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.45);pointer-events:none}
+
+.letter-card{
+  display:none;background:#fff8e9;color:#493c36;text-align:left;padding:22px 24px 26px;border-radius:10px;
+  border:1px solid #e6c46d;box-shadow:0 0 28px rgba(180,76,255,.35),0 18px 45px #000b;
+  line-height:1.8;animation:letterUp .7s both;position:relative;overflow:hidden;
+}
+.letter-card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:8px;
+  background:repeating-linear-gradient(90deg,#6c1ec4 0 18px,#e5b94c 18px 36px,#2a0d4f 36px 42px);
+}
+.letter-card.show{display:block}
+@keyframes letterUp{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.letter-photo{
+  display:none;width:100%;max-height:220px;object-fit:cover;border-radius:8px;
+  margin:4px 0 14px;border:2px solid #e5b94c;box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.letter-photo.show{display:block}
+.letter-card h3{text-align:center;font-weight:normal;color:#6c1ec4;font-size:24px;margin:4px 0 12px}
+.letter-read-at{
+  text-align:center;font:11px Arial,sans-serif;letter-spacing:1.2px;
+  color:#6c1ec4;margin:-4px 0 14px;opacity:.85;
+}
+.letter-card p{font-size:15px;margin:0 0 12px}
+.close{margin-top:18px}
+
+.photo-fly{
+  position:fixed;z-index:35;pointer-events:none;border-radius:999px;object-fit:cover;
+  border:3px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.95),0 18px 40px rgba(0,0,0,.65);
+  transition:left .72s cubic-bezier(.22,1,.36,1),top .72s cubic-bezier(.22,1,.36,1),width .72s cubic-bezier(.22,1,.36,1),height .72s cubic-bezier(.22,1,.36,1),border-radius .72s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+}
+
+@media(min-width:600px){.intro{padding:36px 42px}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="fireworks"></canvas>
+
+<main>
+  <section class="hero">
+    <div class="kicker">Uma surpresa feita com carinho</div>
+    <h1>Para Carla 💙</h1>
+    <div class="sub">Preparei um cantinho especial só para você</div>
+
+    <article class="intro">
+      <h2>Uma coisa que quero te dizer...</h2>
+      <p>Carla, você é uma pessoa muito especial para mim. Sua presença faz diferença nos meus dias, e eu sou feliz por ter você fazendo parte da minha história.</p>
+      <p>Preparei essa surpresa com carinho, pensando em você. Espero que, ao abrir cada presente, sinta um pouquinho de todo o amor e cuidado que coloquei aqui.</p>
+      <p class="signature">Com carinho, Gustavo 💙</p>
+    </article>
+
+    <button class="continue" onclick="goToTree()">VER A SURPRESA DE NATAL ↓</button>
+  </section>
+
+  <section id="christmas" class="reveal-section">
+    <h2 class="section-title">Um Natal especial para você</h2>
+    <p class="section-sub">Toque nas bolinhas-foto da árvore para ver memórias — e abra os 3 presentes, um de cada vez! ✨</p>
+
+    <div class="tree-stage">
+      <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada com bolinhas de fotos">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
+            <stop offset="50%" stop-color="#f3c64f" stop-opacity=".42"/>
+            <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffbe0"/>
+            <stop offset="55%" stop-color="#f2c44d"/>
+            <stop offset="100%" stop-color="#a86b0d"/>
+          </linearGradient>
+          <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5ca457"/>
+            <stop offset="55%" stop-color="#2c6434"/>
+            <stop offset="100%" stop-color="#14331d"/>
+          </linearGradient>
+          <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#458744"/>
+            <stop offset="60%" stop-color="#214f2b"/>
+            <stop offset="100%" stop-color="#0f2817"/>
+          </linearGradient>
+          <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#d5e5f6"/>
+          </linearGradient>
+          <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3e2414"/>
+            <stop offset="45%" stop-color="#7c5035"/>
+            <stop offset="100%" stop-color="#2f1a0d"/>
+          </linearGradient>
+          <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ff8c90"/><stop offset="45%" stop-color="#c9242b"/><stop offset="100%" stop-color="#690b10"/>
+          </radialGradient>
+          <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#fff4bd"/><stop offset="50%" stop-color="#e8b849"/><stop offset="100%" stop-color="#8b5a0b"/>
+          </radialGradient>
+          <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#b9dcff"/><stop offset="50%" stop-color="#4d82b3"/><stop offset="100%" stop-color="#1f3e61"/>
+          </radialGradient>
+          <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
+          </radialGradient>
+          <radialGradient id="orbFallback" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#9c5cff"/><stop offset="100%" stop-color="#261047"/>
+          </radialGradient>
+
+          <clipPath id="orbClip0"><circle cx="192" cy="222" r="24"/></clipPath>
+          <clipPath id="orbClip1"><circle cx="326" cy="226" r="24"/></clipPath>
+          <clipPath id="orbClip2"><circle cx="260" cy="332" r="26"/></clipPath>
+        </defs>
+
+        <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
+        <g fill="#6d899d" opacity=".42">
+          <polygon points="75,330 40,420 110,420"/><polygon points="120,350 92,425 148,425"/>
+          <polygon points="440,330 405,420 475,420"/><polygon points="395,350 368,425 422,425"/>
+        </g>
+
+        <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
+        <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
+
+        <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
+        <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
+        <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
+        <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
+        <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
+
+        <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
+        <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
+        <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
+        <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
+
+        <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
+          <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
+          <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
+          <path d="M122 306 Q260 348 398 304" stroke-width="3.6"/>
+          <path d="M92 380 Q260 428 428 378" stroke-width="3.8"/>
+        </g>
+
+        <g class="star-pulse">
+          <polygon points="260,16 274,47 308,49 281,71 290,105 260,86 230,105 239,71 212,49 246,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.2"/>
+          <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
+        </g>
+
+        <g>
+          <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
+          <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
+          <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
+          <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
+          <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
+          <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
+          <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
+          <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
+          <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
+          <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
+        </g>
+
+        <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
+          <circle cx="192" cy="222" r="24" fill="url(#orbFallback)"/>
+          <image id="orbImg0" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
+          <circle class="photo-orb-ring" cx="192" cy="222" r="24"/>
+          <text class="photo-orb-badge" x="192" y="256">Foto 1</text>
+        </g>
+
+        <g class="photo-orb" id="orb1" role="button" tabindex="0" aria-label="Abrir memória 2 na árvore" onclick="openPhotoOrb(1)">
+          <circle cx="326" cy="226" r="24" fill="url(#orbFallback)"/>
+          <image id="orbImg1" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
+          <circle class="photo-orb-ring" cx="326" cy="226" r="24"/>
+          <text class="photo-orb-badge" x="326" y="260">Foto 2</text>
+        </g>
+
+        <g class="photo-orb" id="orb2" role="button" tabindex="0" aria-label="Abrir memória 3 na árvore" onclick="openPhotoOrb(2)">
+          <circle cx="260" cy="332" r="26" fill="url(#orbFallback)"/>
+          <image id="orbImg2" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
+          <circle class="photo-orb-ring" cx="260" cy="332" r="26"/>
+          <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
+        </g>
+
+        <g fill="#fff4be">
+          <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
+          <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
+          <circle class="bulb b2" cx="174" cy="248" r="5.5"/><circle class="bulb" cx="236" cy="256" r="5"/>
+          <circle class="bulb b3" cx="294" cy="252" r="5.2"/><circle class="bulb b4" cx="352" cy="246" r="4.9"/>
+          <circle class="bulb" cx="144" cy="326" r="5.5"/><circle class="bulb b3" cx="210" cy="336" r="5.2"/>
+          <circle class="bulb b2" cx="272" cy="342" r="5.6"/><circle class="bulb b4" cx="332" cy="334" r="5.2"/>
+          <circle class="bulb" cx="384" cy="324" r="5"/><circle class="bulb b2" cx="112" cy="402" r="5.6"/>
+          <circle class="bulb b4" cx="182" cy="410" r="5.4"/><circle class="bulb b3" cx="250" cy="418" r="5.8"/>
+          <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
+        </g>
+      </svg>
+
+      <div class="orb-strip">
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(0)">📷 Foto 1</button>
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(1)">📷 Foto 2</button>
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(2)">📷 Foto 3</button>
+      </div>
+    </div>
+
+    <h3 class="gifts-title">Seus presentinhos</h3>
+    <p class="gifts-hint" id="giftsProgress">0 de 3 cartinhas abertas 💌</p>
+
+    <div class="gifts">
+      <div class="gift-wrap">
+        <button class="gift-btn" id="giftBtn0" aria-label="Abrir presente um" onclick="openGift(0)">
+          <svg viewBox="0 0 156 146" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9363d"/><stop offset="100%" stop-color="#7c1419"/></linearGradient>
+              <linearGradient id="ribbonCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#e5cf9f"/></linearGradient>
+            </defs>
+            <ellipse cx="78" cy="136" rx="54" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="18" y="50" width="120" height="84" rx="8" fill="url(#boxRed)"/>
+            <rect x="11" y="34" width="134" height="24" rx="6" fill="#d94148"/>
+            <rect x="70" y="34" width="16" height="100" fill="url(#ribbonCream)"/>
+            <rect x="18" y="50" width="120" height="8" fill="#000" opacity=".16"/>
+            <path d="M78 34 C56 3,22 10,45 34 Z" fill="url(#ribbonCream)"/>
+            <path d="M78 34 C100 3,134 10,111 34 Z" fill="url(#ribbonCream)"/>
+            <circle cx="78" cy="34" r="9" fill="#f0c44d" stroke="#fff7cf" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <span class="read-stamp" id="stamp0"></span>
+      </div>
+
+      <div class="gift-wrap">
+        <button class="gift-btn" id="giftBtn1" aria-label="Abrir presente dois" onclick="openGift(1)">
+          <svg viewBox="0 0 166 156" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#87a4c7"/><stop offset="100%" stop-color="#435a78"/></linearGradient>
+            </defs>
+            <ellipse cx="83" cy="146" rx="58" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="16" y="52" width="134" height="92" rx="8" fill="url(#boxBlue)"/>
+            <rect x="9" y="34" width="148" height="26" rx="6" fill="#9bb6d6"/>
+            <rect x="74" y="34" width="18" height="110" fill="#b82930"/>
+            <rect x="16" y="52" width="134" height="8" fill="#000" opacity=".16"/>
+            <path d="M83 34 C58 2,24 12,49 34 Z" fill="#c9363d"/>
+            <path d="M83 34 C108 2,142 12,117 34 Z" fill="#c9363d"/>
+            <circle cx="83" cy="34" r="9.5" fill="#f0c44d" stroke="#fff7cf" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <span class="read-stamp" id="stamp1"></span>
+      </div>
+
+      <div class="gift-wrap">
+        <button class="gift-btn" id="giftBtn2" aria-label="Abrir presente três" onclick="openGift(2)">
+          <svg viewBox="0 0 152 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2c4cb"/><stop offset="100%" stop-color="#b67a84"/></linearGradient>
+            </defs>
+            <ellipse cx="76" cy="130" rx="52" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="20" y="48" width="112" height="80" rx="8" fill="url(#boxRose)"/>
+            <rect x="13" y="32" width="126" height="22" rx="6" fill="#fad4da"/>
+            <rect x="68" y="32" width="16" height="96" fill="#ffffff"/>
+            <rect x="20" y="48" width="112" height="8" fill="#000" opacity=".14"/>
+            <path d="M76 32 C56 3,26 10,46 32 Z" fill="#ffffff"/>
+            <path d="M76 32 C96 3,126 10,106 32 Z" fill="#ffffff"/>
+            <circle cx="76" cy="32" r="8.5" fill="#d94148" stroke="#fff5f6" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <span class="read-stamp" id="stamp2"></span>
+      </div>
+    </div>
+
+    <button type="button" class="ghost-reset" onclick="resetProgress()">Resetar presentes</button>
+
+    <div class="finish-wrap" id="finishWrap">
+      <button onclick="showFinale()">VER O FINAL DE NATAL ✨</button>
+    </div>
+  </section>
+
+  <section id="finale" class="reveal-section">
+    <h2 class="finale-title">Feliz Natal! 🎄💙</h2>
+    <div class="love-line" id="loveLine">Eu te amo 💙</div>
+    <p class="finale-sub">Que este seja apenas o primeiro de muitos Natais ao seu lado, Carla.</p>
+    <div class="timer-box">
+      <span class="timer-label">Tempo celebrando</span>
+      <div class="timer-value" id="timer">00:00</div>
+    </div>
+
+    <div class="actions-row">
+      <button onclick="sendHearts()">ENVIAR CORAÇÕES 💙</button>
+      <button class="secondary" onclick="reopenGifts()">REABRIR PRESENTES 🎁</button>
+      <button class="secondary" onclick="shareWhatsApp()">COMPARTILHAR LINK</button>
+    </div>
+    <div class="heart-counter" id="heartCounter">0 corações enviados</div>
+
+    <div class="reply-card">
+      <h3>Deixe um recado para o Gustavo 💌</h3>
+      <p class="reply-note">Escreva aqui o que você sentiu ao abrir os presentes — ao clicar em enviar, o WhatsApp abre com a mensagem pronta para o Gustavo (ela não vai sozinha).</p>
+      <textarea id="replyText" placeholder="Escreva seu recado aqui..."></textarea>
+      <div class="reply-actions">
+        <button onclick="sendReplyToWhatsApp()">MANDAR NO WHATSAPP</button>
+        <button class="secondary" onclick="copyReply()">COPIAR TEXTO</button>
+      </div>
+      <div class="reply-status" id="replyStatus"></div>
+    </div>
+  </section>
+
+  <div class="footer">FEITO COM CARINHO · PARA CARLA</div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Presente para Carla" onclick="backdropClose(event)">
+  <div class="modal-inner">
+    <div class="modal-caption" id="caption">Seu presente está aqui. Toque no envelope roxo e dourado 💌</div>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-inside"></div>
+      <div class="envelope-sides"></div>
+      <div class="envelope-bottom"><span class="envelope-name">Para Carla</span></div>
+      <div class="flap"></div>
+      <div class="wax-seal">✦</div>
+    </div>
+    <article class="letter-card" id="giftLetter">
+      <img id="letterPhoto" class="letter-photo" alt="Nossa memória de Natal">
+      <h3 id="giftTitle">Um carinho para você</h3>
+      <div class="letter-read-at" id="giftReadAt"></div>
+      <p id="giftText"></p>
+      <p style="text-align:right;font-style:italic;color:#6c1ec4">Com carinho, Gustavo 💙</p>
+    </article>
+    <button class="close" onclick="closeGift()">VOLTAR AOS PRESENTES</button>
+  </div>
+</div>
+
+<script>
+const WA_PHONE = '5511961388989';
+const STORAGE_KEY = 'carla_natal_lidos_v2';
+
+// Cole aqui os nomes exatos dos ficheiros que estão na raiz do repositório Para-carla
+const PHOTO_NAMES = [
+  'IMG-20261217-WA0011.jpg',
+  'Screenshot_20251211_1.png',
+  'Screenshot_20261217_1.png'
+];
+
+function buildCandidates(name){
+  const clean = name.replace(/^\.\//, '');
+  const base = clean.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+  const exts = ['jpg', 'jpeg', 'png', 'webp'];
+  const list = [`./${clean}`];
+  exts.forEach(ext => {
+    const candidate = `./${base}.${ext}`;
+    if(!list.includes(candidate)) list.push(candidate);
+  });
+  return list;
+}
+
+function loadImageWithFallback(index, onResolved){
+  const candidates = buildCandidates(PHOTO_NAMES[index]);
+  let i = 0;
+  function tryNext(){
+    if(i >= candidates.length){
+      onResolved(null);
+      return;
+    }
+    const url = candidates[i++];
+    const probe = new Image();
+    probe.onload = () => onResolved(url);
+    probe.onerror = tryNext;
+    probe.src = url;
+  }
+  tryNext();
+}
+
+const resolvedPhotos = [null, null, null];
+[0, 1, 2].forEach(idx => {
+  loadImageWithFallback(idx, url => {
+    if(!url) return;
+    resolvedPhotos[idx] = url;
+    const svgImg = document.getElementById('orbImg' + idx);
+    if(svgImg) svgImg.setAttribute('href', url);
+  });
+});
+
+const PHOTO_ORBS = [
+  {
+    index: 0,
+    cx: 192, cy: 222, r: 24,
+    title: 'Nosso começo 💙',
+    text: 'Essa bolinha guarda um pedaço do nosso começo. Cada sorriso seu faz este Natal ter outro brilho.'
+  },
+  {
+    index: 1,
+    cx: 326, cy: 226, r: 24,
+    title: 'Detalhes que eu amo ✨',
+    text: 'Amo os nossos momentos simples, as conversas e o jeito único que você tem de tornar tudo mais leve.'
+  },
+  {
+    index: 2,
+    cx: 260, cy: 332, r: 26,
+    title: 'Para sempre na árvore 🎄',
+    text: 'Que esta memória seja só uma entre centenas de outras que ainda vamos construir juntos.'
+  }
+];
+
+const gifts = [
+  {
+    photoIndex: 0,
+    title: 'Nosso primeiro Natal 💙',
+    text: 'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'
+  },
+  {
+    photoIndex: 1,
+    title: 'Sou grato por você ✨',
+    text: 'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'
+  },
+  {
+    photoIndex: 2,
+    title: 'Tudo que ainda vamos viver 🎄',
+    text: 'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'
+  }
+];
+
+const sky=document.getElementById('sky');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(1.2+Math.random()*3)+'s');sky.appendChild(s)}
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.opacity=.25+Math.random()*.65;s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+
+function spawnShootingStar(){
+  const st=document.createElement('div');
+  st.className='shooting-star';
+  st.style.left=(Math.random()*65+5)+'%';
+  st.style.top=(Math.random()*32+3)+'%';
+  st.style.setProperty('--dx',(180+Math.random()*240)+'px');
+  st.style.setProperty('--dy',(110+Math.random()*150)+'px');
+  st.style.setProperty('--sdur',(0.85+Math.random()*0.65)+'s');
+  document.body.appendChild(st);
+  setTimeout(()=>st.remove(),1700);
+}
+setInterval(()=>{if(Math.random()<0.65) spawnShootingStar();},3400);
+window.addEventListener('scroll',()=>{
+  sky.style.transform=`translateY(${window.scrollY * -0.14}px)`;
+},{passive:true});
+
+let audioCtx=null;
+function playChime(notes){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx=new AC();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const now=audioCtx.currentTime;
+    notes.forEach((freq,idx)=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,now+idx*0.11);
+      gain.gain.setValueAtTime(0.0001,now+idx*0.11);
+      gain.gain.exponentialRampToValueAtTime(0.06,now+idx*0.11+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+idx*0.11+0.45);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start(now+idx*0.11);osc.stop(now+idx*0.11+0.48);
+    });
+  }catch(_){}
+}
+
+let readTimes={};
+try{readTimes=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}catch(_){}
+
+function formatTimeNow(){
+  return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+function getOpenedGiftsCount(){
+  return [0,1,2].filter(i=>!!readTimes[i]).length;
+}
+
+function renderStamps(){
+  const count=getOpenedGiftsCount();
+  for(let i=0;i<3;i++){
+    const btn=document.getElementById('giftBtn'+i);
+    const stamp=document.getElementById('stamp'+i);
+    if(readTimes[i]){
+      btn.classList.add('opened');
+      stamp.textContent=`Lido · ${readTimes[i]}`;
+      stamp.classList.add('show');
+    }else{
+      btn.classList.remove('opened');
+      stamp.textContent='';
+      stamp.classList.remove('show');
+    }
+  }
+  document.getElementById('giftsProgress').textContent=`${count} de 3 cartinhas abertas 💌`;
+  const finishWrap=document.getElementById('finishWrap');
+  if(count===3) finishWrap.classList.add('show');
+  else finishWrap.classList.remove('show');
+}
+renderStamps();
+
+function resetProgress(){
+  readTimes={};
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('carla_natal_lidos_v1');
+  }catch(_){}
+  renderStamps();
+  const fin=document.getElementById('finale');
+  fin.classList.remove('visible','unlocked');
+}
+
+let currentGift=0,modalMode='gift',pendingFinaleAfterClose=false;
+let timerInterval=null,secondsElapsed=0,fireworksRunning=false,loveTimeout=null,heartsSent=0;
+
+function goToTree(){
+  const sec=document.getElementById('christmas');
+  sec.classList.add('unlocked');
+  requestAnimationFrame(()=>sec.classList.add('visible'));
+  sec.scrollIntoView({behavior:'smooth'});
+}
+
+function reopenGifts(){
+  document.getElementById('christmas').scrollIntoView({behavior:'smooth'});
+}
+
+function getOrbScreenRect(index){
+  const svg=document.getElementById('treeSvg');
+  const orb=PHOTO_ORBS[index];
+  const rect=svg.getBoundingClientRect();
+  const scaleX=rect.width/520;
+  const scaleY=rect.height/520;
+  const r=orb.r*Math.min(scaleX,scaleY);
+  return {
+    left: rect.left + orb.cx*scaleX - r,
+    top: rect.top + orb.cy*scaleY - r,
+    size: r*2
+  };
+}
+
+function flyPhotoToLetter(src, fromRect, onDone){
+  if(!src){if(onDone)onDone();return;}
+  const fly=document.createElement('img');
+  fly.src=src;
+  fly.className='photo-fly';
+  fly.style.left=fromRect.left+'px';
+  fly.style.top=fromRect.top+'px';
+  fly.style.width=fromRect.size+'px';
+  fly.style.height=fromRect.size+'px';
+  fly.onerror=()=>{fly.remove();if(onDone)onDone();};
+  document.body.appendChild(fly);
+
+  const targetW=Math.min(window.innerWidth-68,380);
+  const targetH=190;
+  const targetLeft=(window.innerWidth-targetW)/2;
+  const targetTop=Math.max(56,(window.innerHeight-targetH)/2 - 90);
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      fly.style.left=targetLeft+'px';
+      fly.style.top=targetTop+'px';
+      fly.style.width=targetW+'px';
+      fly.style.height=targetH+'px';
+      fly.style.borderRadius='10px';
+    });
+  });
+
+  setTimeout(()=>{
+    fly.style.opacity='0';
+    setTimeout(()=>{fly.remove();if(onDone)onDone();},240);
+  },740);
+}
+
+function openPhotoOrb(idx){
+  modalMode='orb';
+  pendingFinaleAfterClose=false;
+  const orb=PHOTO_ORBS[idx];
+  const src=resolvedPhotos[idx];
+  const fromRect=getOrbScreenRect(idx);
+  playChime([523.25,659.25,783.99]);
+
+  const modal=document.getElementById('modal');
+  const envelope=document.getElementById('envelope');
+  const letter=document.getElementById('giftLetter');
+  const photo=document.getElementById('letterPhoto');
+
+  modal.classList.add('show');
+  envelope.style.display='none';
+  letter.classList.remove('show');
+  photo.classList.remove('show');
+  document.getElementById('caption').textContent='Descendo da bolinha da árvore para a memória... ✨';
+  document.getElementById('giftTitle').textContent=orb.title;
+  document.getElementById('giftText').textContent=orb.text;
+  const key='orb_'+idx;
+  if(!readTimes[key]){
+    readTimes[key]=formatTimeNow();
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readTimes));}catch(_){}
+  }
+  document.getElementById('giftReadAt').textContent=`Memória vista às ${readTimes[key]}`;
+  document.body.style.overflow='hidden';
+
+  flyPhotoToLetter(src, fromRect, ()=>{
+    if(modalMode!=='orb' || !modal.classList.contains('show')) return;
+    if(src){
+      photo.src=src;
+      photo.classList.add('show');
+      photo.onerror=()=>photo.classList.remove('show');
+    }
+    letter.classList.add('show');
+    document.getElementById('caption').textContent='Memória da árvore aberta 📷';
+  });
+}
+
+function openGift(n){
+  modalMode='gift';
+  currentGift=n;
+  pendingFinaleAfterClose=false;
+  const modal=document.getElementById('modal');
+  const envelope=document.getElementById('envelope');
+  const letter=document.getElementById('giftLetter');
+  const photo=document.getElementById('letterPhoto');
+
+  modal.classList.add('show');
+  envelope.style.display='';
+  envelope.classList.remove('open');
+  letter.classList.remove('show');
+  photo.classList.remove('show');
+  photo.removeAttribute('src');
+  document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope roxo e dourado 💌';
+  document.getElementById('giftTitle').textContent=gifts[n].title;
+  document.getElementById('giftText').textContent=gifts[n].text;
+  document.getElementById('giftReadAt').textContent=readTimes[n]?`Lido às ${readTimes[n]}`:'';
+  document.body.style.overflow='hidden';
+}
+
+function openEnvelope(){
+  document.getElementById('envelope').classList.add('open');
+  document.getElementById('caption').textContent='Uma cartinha especial para você...';
+  playChime([523.25,659.25,783.99,1046.5]);
+  burstConfetti();
+
+  const wasAlreadyRead=!!readTimes[currentGift];
+  if(!wasAlreadyRead){
+    readTimes[currentGift]=formatTimeNow();
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readTimes));}catch(_){}
+  }
+  document.getElementById('giftReadAt').textContent=`Lido às ${readTimes[currentGift]}`;
+  renderStamps();
+
+  if(!wasAlreadyRead && getOpenedGiftsCount()===3){
+    pendingFinaleAfterClose=true;
+  }
+
+  const photo=document.getElementById('letterPhoto');
+  const src=resolvedPhotos[gifts[currentGift].photoIndex];
+  if(src){
+    photo.src=src;
+    photo.classList.add('show');
+    photo.onerror=()=>photo.classList.remove('show');
+  }
+
+  setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550);
+}
+
+function closeGift(){
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow='';
+  const shouldGoFinale = modalMode==='gift' && pendingFinaleAfterClose && getOpenedGiftsCount()===3;
+  pendingFinaleAfterClose=false;
+  if(shouldGoFinale) setTimeout(()=>showFinale(),260);
+}
+
+function backdropClose(e){if(e.target.id==='modal')closeGift()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
+
+function showFinale(){
+  if(getOpenedGiftsCount()<3){
+    reopenGifts();
+    return;
+  }
+  const fin=document.getElementById('finale');
+  const loveLine=document.getElementById('loveLine');
+  fin.classList.add('unlocked');
+  loveLine.classList.remove('show');
+  requestAnimationFrame(()=>fin.classList.add('visible'));
+  fin.scrollIntoView({behavior:'smooth'});
+  clearTimeout(loveTimeout);
+  loveTimeout=setTimeout(()=>{
+    loveLine.classList.add('show');
+    playChime([587.33,739.99,880,1174.66]);
+    spawnBurst();
+  },1200);
+  startTimer();
+  startFireworks();
+}
+
+function sendHearts(){
+  const icons=['💙','✨','💜','🤍'];
+  for(let i=0;i<18;i++){
+    const h=document.createElement('span');
+    h.className='heart-drop';
+    h.textContent=icons[Math.floor(Math.random()*icons.length)];
+    h.style.left=(Math.random()*92+4)+'%';
+    h.style.fontSize=(18+Math.random()*18)+'px';
+    h.style.animationDuration=(2.4+Math.random()*1.8)+'s';
+    h.style.setProperty('--drift',(Math.random()*90-45)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4400);
+  }
+  heartsSent+=18;
+  document.getElementById('heartCounter').textContent=`${heartsSent} corações enviados`;
+  playChime([659.25,987.77]);
+  spawnBurst();
+}
+
+function shareWhatsApp(){
+  const url=window.location.href;
+  const text=`Fiz uma surpresa de Natal especial para você, Carla 💙 ${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank','noopener');
+}
+
+function sendReplyToWhatsApp(){
+  const msg=document.getElementById('replyText').value.trim();
+  const status=document.getElementById('replyStatus');
+  if(!msg){status.textContent='Escreva um recadinho antes de abrir o WhatsApp.';return;}
+  const text=`Oi Gustavo 💙 Sobre a surpresa de Natal: ${msg}`;
+  const digits=WA_PHONE.replace(/\D/g,'');
+  const href=digits
+    ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
+    : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(href,'_blank','noopener');
+  status.textContent='WhatsApp aberto com o seu recado pronto.';
+}
+
+function copyReply(){
+  const msg=document.getElementById('replyText').value.trim();
+  const status=document.getElementById('replyStatus');
+  if(!msg){status.textContent='Nada para copiar ainda.';return;}
+  navigator.clipboard?.writeText(msg).then(()=>{
+    status.textContent='Recado copiado!';
+  }).catch(()=>{
+    status.textContent='Selecione e copie o texto manualmente.';
+  });
+}
+
+function startTimer(){
+  if(timerInterval) return;
+  secondsElapsed=0;
+  document.getElementById('timer').textContent='00:00';
+  timerInterval=setInterval(()=>{
+    secondsElapsed++;
+    const mins=String(Math.floor(secondsElapsed/60)).padStart(2,'0');
+    const secs=String(secondsElapsed%60).padStart(2,'0');
+    document.getElementById('timer').textContent=`${mins}:${secs}`;
+  },1000);
+}
+
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function spawnBurst(cx,cy){
+  const colors=['#ffe7a3','#d97bff','#ff6b81','#70a1ff','#ffffff'];
+  const x=cx ?? (Math.random()*canvas.width*.8+canvas.width*.1);
+  const y=cy ?? (Math.random()*canvas.height*.45+canvas.height*.08);
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<36;i++){
+    const angle=(Math.PI*2/36)*i;
+    const speed=1.8+Math.random()*4.2;
+    particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,color});
+  }
+}
+
+function burstConfetti(){
+  canvas.classList.add('active');
+  spawnBurst(canvas.width/2,canvas.height/2);
+  ensureLoop();
+}
+
+let loopStarted=false;
+function ensureLoop(){
+  if(loopStarted) return;
+  loopStarted=true;
+  (function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles=particles.filter(p=>p.alpha>0.02);
+    for(const p of particles){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.alpha*=0.965;
+      ctx.globalAlpha=p.alpha;ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.8,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(loop);
+  })();
+}
+
+function startFireworks(){
+  canvas.classList.add('active');
+  ensureLoop();
+  if(fireworksRunning) return;
+  fireworksRunning=true;
+  spawnBurst();
+  setInterval(()=>{if(document.getElementById('finale').classList.contains('visible'))spawnBurst();},950);
+}
+</script>
+</body>
+</html>
