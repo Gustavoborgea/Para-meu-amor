@@ -19,7 +19,7 @@
 :root{
   --night:#071126;--blue:#10254c;--gold:#ffe7a3;--cream:#fff8e9;--ink:#493c36;
   --neon-purple:#b44cff;--deep-purple:#261047;--mid-purple:#4a1c82;--red:#9b1f24;
-  --frame-bg:rgba(12,22,46,.72);--frame-border:rgba(255,231,163,.42);
+  --frame-bg:rgba(12,22,46,.76);--frame-border:rgba(255,231,163,.46);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -120,7 +120,7 @@ button.ghost-reset{
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
 .tree-stage{
-  position:relative;width:100%;margin:14px auto 0;padding:20px 16px 28px;
+  position:relative;width:100%;margin:14px auto 0;padding:22px 16px 28px;
   border-radius:24px;
   background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.2),transparent 45%),linear-gradient(180deg,#2c446b 0%,#5f7ca3 52%,#c9d8ea 85%,#eef4fb 100%);
   box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
@@ -132,33 +132,73 @@ button.ghost-reset{
   border-radius:50%;z-index:1;
 }
 
-/* Molduras elegantes em volta da árvore */
+/* 3 fotos inclinadas em volta da árvore: 1 em cima, 1 na esquerda, 1 na direita */
 .tree-orbit{
   position:relative;z-index:3;
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
   align-items:center;
   justify-items:center;
 }
+.photo-frame-card.f-top{
+  grid-column:1 / -1;
+  max-width:196px;
+  --tilt:-2.5deg;
+  transform:rotate(var(--tilt));
+}
+.photo-frame-card.f-left{
+  grid-column:1;
+  --tilt:-6deg;
+  transform:rotate(var(--tilt));
+}
+.photo-frame-card.f-right{
+  grid-column:2;
+  --tilt:6deg;
+  transform:rotate(var(--tilt));
+}
 .tree-center{
   grid-column:1 / -1;
-  width:min(100%,360px);
+  width:min(100%,350px);
   position:relative;
   z-index:2;
-  margin:4px 0 10px;
+  margin:4px 0 8px;
 }
+
 @media(min-width:620px){
   .tree-orbit{
-    grid-template-columns:196px minmax(220px,1fr) 196px;
+    grid-template-columns:190px minmax(220px,1fr) 190px;
     grid-template-rows:auto auto;
     gap:14px;
     align-items:center;
   }
-  .photo-frame-card.f0{grid-column:1;grid-row:1 / span 2;align-self:center;max-width:196px}
-  .tree-center{grid-column:2;grid-row:1 / span 2;width:100%;margin:0}
-  .photo-frame-card.f1{grid-column:3;grid-row:1;align-self:start;margin-top:8px;max-width:196px}
-  .photo-frame-card.f2{grid-column:3;grid-row:2;align-self:end;margin-bottom:14px;max-width:196px}
+  .photo-frame-card.f-top{
+    grid-column:1 / -1;
+    grid-row:1;
+    max-width:205px;
+    --tilt:-2deg;
+    margin-bottom:4px;
+  }
+  .photo-frame-card.f-left{
+    grid-column:1;
+    grid-row:2;
+    align-self:center;
+    max-width:190px;
+    --tilt:-7deg;
+  }
+  .tree-center{
+    grid-column:2;
+    grid-row:2;
+    width:100%;
+    margin:0;
+  }
+  .photo-frame-card.f-right{
+    grid-column:3;
+    grid-row:2;
+    align-self:center;
+    max-width:190px;
+    --tilt:7deg;
+  }
 }
 
 .photo-frame-card{
@@ -166,7 +206,7 @@ button.ghost-reset{
   border:1px solid var(--frame-border);
   border-radius:18px;
   padding:8px 8px 10px;
-  width:100%;max-width:210px;
+  width:100%;max-width:205px;
   background:var(--frame-bg);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
@@ -175,7 +215,7 @@ button.ghost-reset{
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 .photo-frame-card:hover{
-  transform:translateY(-4px) scale(1.03);
+  transform:translateY(-4px) scale(1.04) rotate(0deg);
   border-color:rgba(255,231,163,.88);
   box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 22px rgba(255,231,163,.22);
 }
@@ -398,12 +438,20 @@ button.ghost-reset{
 
     <div class="tree-stage">
       <div class="tree-orbit">
-        <button type="button" class="photo-frame-card f0" id="frameCard0" onclick="openPhotoOrb(0)" aria-label="Abrir memória 1">
+        <button type="button" class="photo-frame-card f-top" id="frameCard0" onclick="openPhotoOrb(0)" aria-label="Abrir memória 1">
           <div class="photo-frame-thumb">
             <img id="frameImg0" alt="Memória 1">
             <span class="photo-frame-placeholder" id="framePh0">Foto 1</span>
           </div>
           <span class="photo-frame-label">Nosso começo 💙</span>
+        </button>
+
+        <button type="button" class="photo-frame-card f-left" id="frameCard1" onclick="openPhotoOrb(1)" aria-label="Abrir memória 2">
+          <div class="photo-frame-thumb">
+            <img id="frameImg1" alt="Memória 2">
+            <span class="photo-frame-placeholder" id="framePh1">Foto 2</span>
+          </div>
+          <span class="photo-frame-label">Detalhes ✨</span>
         </button>
 
         <div class="tree-center">
@@ -515,15 +563,7 @@ button.ghost-reset{
           </svg>
         </div>
 
-        <button type="button" class="photo-frame-card f1" id="frameCard1" onclick="openPhotoOrb(1)" aria-label="Abrir memória 2">
-          <div class="photo-frame-thumb">
-            <img id="frameImg1" alt="Memória 2">
-            <span class="photo-frame-placeholder" id="framePh1">Foto 2</span>
-          </div>
-          <span class="photo-frame-label">Detalhes ✨</span>
-        </button>
-
-        <button type="button" class="photo-frame-card f2" id="frameCard2" onclick="openPhotoOrb(2)" aria-label="Abrir memória 3">
+        <button type="button" class="photo-frame-card f-right" id="frameCard2" onclick="openPhotoOrb(2)" aria-label="Abrir memória 3">
           <div class="photo-frame-thumb">
             <img id="frameImg2" alt="Memória 3">
             <span class="photo-frame-placeholder" id="framePh2">Foto 3</span>
